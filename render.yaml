@@ -1,0 +1,23 @@
+
+services:
+  - type: web
+    name: gestione-impianti-backend
+    env: node
+    plan: free
+    region: oregon
+    branch: main
+    repo: <REPLACE_WITH_YOUR_GITHUB_REPO> # edit this after upload
+    buildCommand: 'cd backend && npm install'
+    startCommand: 'node backend/server.js'
+    autoDeploy: true
+
+  - type: static
+    name: gestione-impianti-frontend
+    env: static
+    plan: free
+    region: oregon
+    branch: main
+    repo: <REPLACE_WITH_YOUR_GITHUB_REPO> # edit this after upload
+    buildCommand: 'cd frontend && npm install && npm run build'
+    publishPath: 'frontend/dist'
+    autoDeploy: true
